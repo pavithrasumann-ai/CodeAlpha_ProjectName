@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer — Discover Beautiful Destinations</title>
+    <meta name="description" content="Explore a stunning curated collection of travel photography from around the world. Discover breathtaking destinations across mountains, beaches, and cities.">
+    <meta name="keywords" content="travel, photography, gallery, destinations, nature, mountains, beaches, cities">
+    <meta property="og:title" content="Travel Explorer — Beautiful Travel Photography">
+    <meta property="og:description" content="A curated collection of amazing places around the world.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient background particles -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grain-overlay"></div>
+    </div>
+
+    <!-- ══════════════ NAVBAR ══════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-camera-retro"></i>
+                </div>
+                <span class="logo-text">Travel Explorer</span>
+                <span class="sparkle-badge">✨</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link active" data-page="gallery">Gallery</a></li>
+                <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                <li>
+                    <a href="#" class="nav-link nav-link--fav" data-page="favorites">
+                        Favorites
+                        <span class="fav-badge" id="fav-count">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">
+                    <i class="fa-solid fa-sun theme-icon theme-icon--light"></i>
+                    <i class="fa-solid fa-moon theme-icon theme-icon--dark"></i>
+                    <span class="toggle-glow"></span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════ MAIN SPLIT LAYOUT ══════════════ -->
+    <main class="app-layout" id="app-layout">
+
+        <!-- ─────── LEFT: GALLERY ─────── -->
+        <section class="gallery-section" id="gallery-section">
+
+            <!-- Hero -->
+            <header class="hero" id="hero">
+                <h1 class="hero-title">
+                    <span class="hero-line">Explore</span>
+                    <span class="hero-line"><span class="gradient-text">Beautiful</span> Moments</span>
+                    <span class="sparkle-float" aria-hidden="true">✨</span>
+                </h1>
+                <p class="hero-sub">A collection of amazing places around the world <span class="globe">🌍</span></p>
+            </header>
+
+            <!-- Search & Filters -->
+            <div class="toolbar" id="toolbar">
+                <div class="search-box" id="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-box__icon"></i>
+                    <input type="text" id="search-input" class="search-box__input" placeholder="Search photos..." autocomplete="off" spellcheck="false">
+                    <button class="search-box__clear" id="search-clear" aria-label="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="filter-pills" id="filter-pills" role="tablist">
+                    <button class="pill active" data-category="all" role="tab" aria-selected="true">
+                        <span class="pill__emoji">🔥</span> All
+                    </button>
+                    <button class="pill" data-category="nature" role="tab" aria-selected="false">
+                        <span class="pill__emoji">🌿</span> Nature
+                    </button>
+                    <button class="pill" data-category="mountains" role="tab" aria-selected="false">
+                        <span class="pill__emoji">⛰️</span> Mountains
+                    </button>
+                    <button class="pill" data-category="beaches" role="tab" aria-selected="false">
+                        <span class="pill__emoji">🏖️</span> Beaches
+                    </button>
+                    <button class="pill" data-category="cities" role="tab" aria-selected="false">
+                        <span class="pill__emoji">🏙️</span> Cities
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid" role="list">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-wrap" id="load-more-wrap">
+                <button class="btn-load-more" id="btn-load-more">
+                    <span class="btn-load-more__icon"><i class="fa-solid fa-arrows-rotate"></i></span>
+                    <span class="btn-load-more__label">Load More</span>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ─────── RIGHT: PREVIEW PANEL ─────── -->
+        <aside class="preview" id="preview-panel">
+            <div class="preview__inner">
+
+                <!-- Close -->
+                <button class="preview__close" id="preview-close" aria-label="Close preview">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Main image container -->
+                <div class="preview__viewport" id="preview-viewport">
+                    <img src="" alt="" class="preview__img" id="preview-image" draggable="false">
+
+                    <!-- Navigation arrows -->
+                    <button class="preview__arrow preview__arrow--prev" id="preview-prev" aria-label="Previous image">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="preview__arrow preview__arrow--next" id="preview-next" aria-label="Next image">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Glassmorphism info overlay -->
+                    <div class="preview__info-card" id="preview-info">
+                        <div class="preview__info-body">
+                            <h2 class="preview__title" id="preview-title">Lake Braies, Italy</h2>
+                            <p class="preview__desc" id="preview-description">A beautiful lake surrounded by mountains.</p>
+                        </div>
+                        <button class="preview__heart" id="preview-fav-btn" aria-label="Toggle favorite">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thumbnail strip -->
+                <div class="preview__thumbstrip" id="preview-thumbs">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Controls footer -->
+                <div class="preview__controls" id="preview-controls">
+                    <div class="preview__ctrl-group">
+                        <button class="ctrl-btn" id="ctrl-zoom-out" aria-label="Zoom out" title="Zoom out">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                        </button>
+                        <button class="ctrl-btn ctrl-btn--play" id="ctrl-play" aria-label="Play slideshow" title="Slideshow">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="ctrl-btn" id="ctrl-zoom-in" aria-label="Zoom in" title="Zoom in">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </button>
+                    </div>
+                    <span class="preview__counter" id="preview-counter">1 / 6</span>
+                </div>
+
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Mobile overlay backdrop -->
+    <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
